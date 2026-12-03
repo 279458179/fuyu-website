@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>浮屿 FLOTU · 3D 创意作品集（本地测试页）</title>
+<meta name="description" content="WebGL 漫游式 3D 创意作品集本地测试页：滚动驱动相机、可点击作品、键盘漫游。" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<!-- WebGL 画布（固定背景层） -->
+<canvas id="scene" aria-label="3D 作品空间：可滚动或按方向键漫游，点击作品卡片查看介绍" role="img"></canvas>
+
+<!-- 顶部导航 -->
+<header class="topbar">
+  <a class="brand" href="#intro">浮屿 <span>FLOTU</span></a>
+  <nav aria-label="主导航">
+    <a href="#intro">序章</a>
+    <a href="#works">作品索引</a>
+    <a href="#about">关于</a>
+  </nav>
+  <div class="topbar-hint" aria-hidden="true">滚动 / WASD 漫游</div>
+</header>
+
+<!-- 载入状态 -->
+<div id="loader" class="loader" role="status" aria-live="polite">
+  <div class="loader-ring" aria-hidden="true"></div>
+  <p>正在构建三维空间…</p>
+</div>
+
+<main>
+  <!-- 序章 -->
+  <section id="intro" class="panel panel-intro">
+    <p class="kicker">IMMERSIVE · WEBGL · 2026</p>
+    <h1>把作品<br />放进可漫游的空间</h1>
+    <p class="lead">向下滚动，相机将穿过悬浮的作品岛屿。点击任意发光卡片查看作品简介；也支持键盘操作。</p>
+    <a class="cta" href="#works">开始漫游 ↓</a>
+  </section>
+
+  <!-- 作品索引（DOM 侧的无障碍列表，与 3D 卡片对应） -->
+  <section id="works" class="panel panel-works">
+    <h2>作品索引</h2>
+    <ul class="work-list" aria-label="作品列表">
+      <li><button type="button" class="work-item" data-work="0">
+        <span class="work-no">01</span>
+        <span class="work-name">折叠山海</span>
+        <span class="work-tag">交互装置 · WebGL</span>
+      </button></li>
+      <li><button type="button" class="work-item" data-work="1">
+        <span class="work-no">02</span>
+        <span class="work-name">回声几何</span>
+        <span class="work-tag">生成艺术 · GLSL</span>
+      </button></li>
+      <li><button type="button" class="work-item" data-work="2">
+        <span class="work-no">03</span>
+        <span class="work-name">漂移群岛</span>
+        <span class="work-tag">实时渲染 · 粒子</span>
+      </button></li>
+      <li><button type="button" class="work-item" data-work="3">
+        <span class="work-no">04</span>
+        <span class="work-name">静默立方</span>
+        <span class="work-tag">动态视觉 · 品牌</span>
+      </button></li>
+    </ul>
+    <p class="works-note">以上为占位作品（本地测试页，非真实项目）。点击可在 3D 空间中聚焦对应卡片。</p>
+  </section>
+
+  <!-- 关于 -->
+  <section id="about" class="panel panel-about">
+    <h2>关于这个空间</h2>
+    <p>这是一个使用 Three.js 构建的 WebGL 漫游原型：滚动驱动相机沿曲线穿过作品岛屿，点击或回车可聚焦作品卡片。所有视觉元素均为程序生成，未使用任何外部素材。</p>
+    <p class="placeholder-note">占位说明：本站为本地测试页，文案与作品均为演示内容，不代表真实工作室或项目。</p>
+  </section>
+
+  <footer class="foot">© 2026 浮屿 FLOTU · 本地测试页 · Three.js r128</footer>
+</main>
+
+<!-- 操作提示 -->
+<div class="hud" aria-hidden="true">
+  <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 自由漫游 · <kbd>Esc</kbd> 退出聚焦
+</div>
+
+<!-- 作品详情弹层 -->
+<div id="overlay" class="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" class="modal-close" aria-label="关闭作品详情">×</button>
+    <p class="modal-no" id="modalNo">01</p>
+    <h3 id="modalTitle">作品名</h3>
+    <p class="modal-tag" id="modalTag">标签</p>
+    <p class="modal-desc" id="modalDesc">简介</p>
+  </div>
+</div>
+
+<!-- 无 WebGL / 加载失败提示 -->
+<div id="fallback" class="fallback" hidden role="alert">
+  <h2>无法启动 3D 空间</h2>
+  <p id="fallbackMsg">你的浏览器可能不支持 WebGL，或 Three.js 资源未能加载。你仍可通过上方「作品索引」浏览内容。</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
